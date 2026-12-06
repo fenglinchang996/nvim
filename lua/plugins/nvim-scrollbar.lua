@@ -1,6 +1,5 @@
 return {
   "petertriho/nvim-scrollbar",
-  branch = "refactor/v2", -- Remove this line after v2 merges into main on 2026-11-16
   event = "BufReadPost",
   opts = {
     exclude = {
@@ -11,7 +10,6 @@ return {
     providers = {
       gitsigns = true,
       search = { incsearch = true }, -- Show search matches on the scrollbar while typing / or ?
-      marks = { numbers = true }, -- Show both letter (a-z) and numbered (0-9) marks
     },
     scrollbar = {
       preset = "intellij", -- 2-column layout: inner Git lane + outer track/thumb/marks column
