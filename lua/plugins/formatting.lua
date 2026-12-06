@@ -22,4 +22,20 @@ return {
       },
     },
   },
+  {
+    "stevearc/conform.nvim",
+    opts = function(_, opts)
+      for _, formatters in pairs(opts.formatters_by_ft or {}) do
+        if type(formatters) == "table" then
+          for i, name in ipairs(formatters) do
+            if name == "oxfmt" and i > 1 then
+              table.remove(formatters, i)
+              table.insert(formatters, 1, "oxfmt")
+              break
+            end
+          end
+        end
+      end
+    end,
+  },
 }
